@@ -29,7 +29,7 @@
   <header>
     <h1>Showcase<span>SMP</span></h1>
     <p class="tag">Semi-anarquia • técnico • Minecraft 1.21.11 • via Radmin VPN</p>
-    <div class="ip"><code id="ip">26.145.201.18</code><button id="copy">Copiar IP</button></div>
+    <div class="ip"><code id="ip">showcasesmp.duckdns.org</code><button id="copy">Copiar IP</button></div>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <a class="btn alt" href="/mapa">Mapa</a>
       <a class="btn alt" href="/cronica">Crônica</a>
@@ -40,9 +40,9 @@
   <ol>
     <li>Instale o <b>Radmin VPN</b> e entre na rede do servidor (peça o nome e a senha da rede a um admin).</li>
     <li>Abra o Minecraft <b>1.21.11</b> → Multijogador → <b>Conexão direta</b> (ou procure o servidor na lista "LAN World").</li>
-    <li>Digite o IP acima. Na primeira vez, resolva o captcha e crie sua conta com <code>/register &lt;senha&gt; &lt;senha&gt;</code>.</li>
+    <li>Digite o endereço acima. Na primeira vez, resolva o captcha e crie sua conta com <code>/register &lt;senha&gt; &lt;senha&gt;</code>.</li>
   </ol>
-  <p class="note">O mapa e a crônica só abrem para quem já está conectado na rede do Radmin, porque o site deles roda dentro do próprio servidor.</p>
+  <p class="note">O endereço funciona só para quem está conectado na rede do Radmin. O mapa e a crônica são públicos e atualizam a cada poucos minutos.</p>
 
   <h2>O que tem aqui</h2>
   <div class="grid">
@@ -58,7 +58,7 @@
 <script>
   const ip=document.getElementById('ip').textContent;
   document.getElementById('copy').onclick=function(){const b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(ip):Promise.reject()).then(()=>{b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar IP',1300)}).catch(()=>prompt('Copie o IP:',ip))};
+    (navigator.clipboard?navigator.clipboard.writeText(ip):Promise.reject()).then(()=>{b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar IP',1300)}).catch(()=>prompt('Copie o endereço:',ip))};
 </script>
 </body>
 </html>
