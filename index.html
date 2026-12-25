@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShowcaseSMP</title>
+<meta name="description" content="Servidor de Minecraft semi-anarquia e técnico, via Radmin VPN. 1.21.11.">
+<style>
+  :root{--bg:#0b0e13;--fg:#e8edf3;--mut:#8b97a6;--card:#141922;--acc:#f0b84a;--acc2:#4cc9a0;--line:#232b37}
+  @media (prefers-color-scheme: light){:root{--bg:#f1f4f8;--fg:#17202b;--mut:#5a6776;--card:#fff;--acc:#b9770e;--acc2:#0d8a68;--line:#d9e0e8}}
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  header{padding:56px 0 24px;text-align:center}
+  h1{font-size:clamp(34px,8vw,64px);margin:0;letter-spacing:1px;color:var(--acc)} h1 span{color:var(--acc2)}
+  .tag{color:var(--mut);margin:8px 0 0}
+  .ip{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:28px 0}
+  .ip code{background:var(--card);border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:20px;font-weight:700}
+  button,.btn{background:var(--acc);color:#111;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:16px;text-decoration:none;display:inline-block}
+  .btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:26px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px} .card h3{margin:0 0 6px;font-size:16px;color:var(--acc)} .card p{margin:0;color:var(--mut);font-size:14px}
+  ol{padding-left:20px} li{margin:8px 0} h2{margin:34px 0 10px}
+  footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 50px}
+  .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;padding:12px 14px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Showcase<span>SMP</span></h1>
+    <p class="tag">Semi-anarquia • técnico • Minecraft 1.21.11 • via Radmin VPN</p>
+    <div class="ip"><code id="ip">26.145.201.18</code><button id="copy">Copiar IP</button></div>
+    <a class="btn alt" id="live" href="http://26.145.201.18:8123" rel="noopener">Abrir mapa e crônica ao vivo</a>
+  </header>
+
+  <h2>Como entrar</h2>
+  <ol>
+    <li>Instale o <b>Radmin VPN</b> e entre na rede do servidor (peça o nome e a senha da rede a um admin).</li>
+    <li>Abra o Minecraft <b>1.21.11</b> → Multijogador → <b>Conexão direta</b> (ou procure o servidor na lista "LAN World").</li>
+    <li>Digite o IP acima. Na primeira vez, resolva o captcha e crie sua conta com <code>/register &lt;senha&gt; &lt;senha&gt;</code>.</li>
+  </ol>
+  <p class="note">O link do mapa e da crônica só abre para quem já está conectado na rede do Radmin, porque o site roda dentro do próprio servidor.</p>
+
+  <h2>O que tem aqui</h2>
+  <div class="grid">
+    <div class="card"><h3>Semi-anarquia</h3><p>Sem proteção de base: raid é permitido. Hack e cheat não.</p></div>
+    <div class="card"><h3>Técnico de verdade</h3><p>Dupes de piston, stasis wireless, item fantasma e um update suppressor falso com raio de 20 blocos.</p></div>
+    <div class="card"><h3>Economia e profissões</h3><p>Loja, leilão, missões diárias, passe de temporada, profissões e coinflip.</p></div>
+    <div class="card"><h3>Arena, duelos e dungeon</h3><p>Torneio semanal, evento do rei, killstreak e ondas de monstros.</p></div>
+    <div class="card"><h3>Mapa de névoa</h3><p>O mapa começa preto e é revelado por quem explora. Descobridores batizam os lugares.</p></div>
+    <div class="card"><h3>Crônica viva</h3><p>Os grandes momentos do servidor viram lenda, registrados no site.</p></div>
+  </div>
+</div>
+<footer>ShowcaseSMP • feito com carinho (e redstone)</footer>
+<script>
+  const ip=document.getElementById('ip').textContent;
+  document.getElementById('copy').onclick=function(){const b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(ip):Promise.reject()).then(()=>{b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar IP',1300)}).catch(()=>prompt('Copie o IP:',ip))};
+</script>
+</body>
+</html>
