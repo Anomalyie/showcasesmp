@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/mapa", "destination": "http://26.145.201.18:8123/mapa", "statusCode": 302 },
+    { "source": "/cronica", "destination": "http://26.145.201.18:8123/cronica", "statusCode": 302 },
+    { "source": "/descobertas", "destination": "http://26.145.201.18:8123/descobertas", "statusCode": 302 },
+    { "source": "/status", "destination": "http://26.145.201.18:8123/status", "statusCode": 302 }
+  ]
+}
